@@ -1135,5 +1135,195 @@
   // Инициализация
   filterCalcs();
 </script>
+  <style>
+  .fav-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0.4;
+    transition: transform 0.15s, opacity 0.15s;
+    z-index: 2;
+    padding: 4px;
+  }
+  .fav-btn:hover { transform: scale(1.2); opacity: 0.9; }
+  .fav-btn.active { opacity: 1; filter: drop-shadow(0 0 4px rgba(255, 193, 7, 0.6)); }
+  .copy-res-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(128,128,128,0.3);
+    background: rgba(128,128,128,0.1);
+    color: inherit;
+    cursor: pointer;
+  }
+  .copy-res-btn:hover { background: rgba(128,128,128,0.2); }
+  #calc-history-box {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(128,128,128,0.25);
+    background: rgba(128,128,128,0.06);
+    display: none;
+  }
+  #calc-history-box h3 { margin: 0 0 8px 0; font-size: 15px; }
+  #calc-history-list { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+  #calc-history-list li {
+    padding: 4px 0;
+    border-bottom: 1px dashed rgba(128,128,128,0.2);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+</style>
+
+<script>
+(function() {
+  // 1. Ввод с клавиатуры для классического калькулятора
+  document.addEventListener('keydown', function(e) {
+    if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    const keyMap = {
+      '0':'0','1':'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9',
+      '.':'.', ',':'.', '+':'+', '-':'−', '*':'×', '/':'÷', '%':'%',
+      'Enter':'=', '=':'=', 'Backspace':'⌫', 'Escape':'C', 'Delete':'C'
+    };
+    const label = keyMap[e.key];
+    if (!label) return;
+    const firstCard = document.querySelector('.card, [class*="card"], section > div') || document.body;
+    const btns = Array.from(firstCard.querySelectorAll('button'));
+    const target = btns.find(b => b.textContent.trim() === label);
+    if (target) {
+      e.preventDefault();
+      target.click();
+    }
+  });
+
+  // 2. Избранное (звёздочки) и История расчётов
+  const FAV_KEY = 'scrooge_calc_favs_v1';
+  const HIST_KEY = 'scrooge_calc_hist_v1';
+  let favs = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+  let history = JSON.parse(localStorage.getItem(HIST_KEY) || '[]');
+
+  // Находим карточки калькуляторов (блоки, внутри которых есть кнопки)
+  const allButtons = Array.from(document.querySelectorAll('button'));
+  const cards = new Set();
+  allButtons.forEach(btn => {
+    let p = btn.parentElement;
+    while (p && p !== document.body) {
+      if (p.parentElement && p.parentElement.children.length >= 10) {
+        cards.add(p);
+        break;
+      }
+      p = p.parentElement;
+    }
+  });
+
+  const cardList = Array.from(cards);
+  const gridContainer = cardList[0] ? cardList[0].parentElement : null;
+
+  // Создаём блок истории перед сеткой калькуляторов
+  const histBox = document.createElement('div');
+  histBox.id = 'calc-history-box';
+  histBox.innerHTML = '<h3>🕒 Последние расчёты</h3><ul id="calc-history-list"></ul>';
+  if (gridContainer) gridContainer.parentElement.insertBefore(histBox, gridContainer);
+
+  function renderHistory() {
+    const ul = document.getElementById('calc-history-list');
+    if (!ul) return;
+    if (history.length === 0) {
+      histBox.style.display = 'none';
+      return;
+    }
+    histBox.style.display = 'block';
+    ul.innerHTML = history.map(item =>
+      `<li><span><strong>${item.title}:</strong> ${item.text}</span><span style="opacity:0.6">${item.time}</span></li>`
+    ).join('');
+  }
+
+  function sortCards() {
+    if (!gridContainer) return;
+    cardList.forEach((card, idx) => {
+      card.style.order = favs.includes(idx) ? '-1' : idx;
+    });
+  }
+
+  cardList.forEach((card, idx) => {
+    card.style.position = 'relative';
+    const titleEl = card.querySelector('h2, h3, h4, strong, b') || card;
+    const titleText = (titleEl.textContent || 'Расчёт').trim().slice(0, 35);
+
+    // Кнопка звёздочки
+    const star = document.createElement('button');
+    star.type = 'button';
+    star.className = 'fav-btn' + (favs.includes(idx) ? ' active' : '');
+    star.title = 'Закрепить в избранном';
+    star.textContent = favs.includes(idx) ? '⭐' : '☆';
+    star.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (favs.includes(idx)) {
+        favs = favs.filter(i => i !== idx);
+        star.textContent = '☆';
+        star.classList.remove('active');
+      } else {
+        favs.push(idx);
+        star.textContent = '⭐';
+        star.classList.add('active');
+      }
+      localStorage.setItem(FAV_KEY, JSON.stringify(favs));
+      sortCards();
+    });
+    card.appendChild(star);
+
+    // 3. Кнопка «Скопировать» и запись в историю при расчёте
+    const actionBtns = Array.from(card.querySelectorAll('button')).filter(b => b !== star && b.textContent.trim().length > 2);
+    actionBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setTimeout(() => {
+          const textBlocks = Array.from(card.querySelectorAll('div, p, span'))
+            .filter(el => el.children.length === 0 && el.textContent.trim().length > 0 && el !== star);
+          const resEl = textBlocks[textBlocks.length - 1];
+          if (!resEl) return;
+          const resText = resEl.textContent.trim();
+          if (!resText || resText === btn.textContent.trim()) return;
+
+          // Добавляем в историю
+          const now = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+          if (!history[0] || history[0].text !== resText) {
+            history.unshift({ title: titleText, text: resText, time: now });
+            history = history.slice(0, 5);
+            localStorage.setItem(HIST_KEY, JSON.stringify(history));
+            renderHistory();
+          }
+
+          // Добавляем кнопку копирования
+          let copyBtn = card.querySelector('.copy-res-btn');
+          if (!copyBtn) {
+            copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'copy-res-btn';
+            resEl.parentElement.appendChild(copyBtn);
+          }
+          copyBtn.textContent = '📋 Скопировать ответ';
+          copyBtn.onclick = () => {
+            navigator.clipboard.writeText(resText);
+            copyBtn.textContent = '✅ Скопировано!';
+            setTimeout(() => copyBtn.textContent = '📋 Скопировать ответ', 1500);
+          };
+        }, 60);
+      });
+    });
+  });
+
+  sortCards();
+  renderHistory();
+})();
+</script>
+
 </body>
 </html>
