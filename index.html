@@ -1134,6 +1134,75 @@
 
   // Инициализация
   filterCalcs();
+<style>
+  .copy-res-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 11px;
+    font-size: 12.5px;
+    border-radius: 6px;
+    border: 1px solid rgba(128,128,128,0.35);
+    background: rgba(128,128,128,0.12);
+    color: inherit;
+    cursor: pointer;
+  }
+  .copy-res-btn:hover { background: rgba(128,128,128,0.25); }
+</style>
+
+<script>
+(function() {
+  // 1. Ввод с клавиатуры для обычного калькулятора
+  document.addEventListener('keydown', function(e) {
+    if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    const keyMap = {
+      '0':'0','1':'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9',
+      '.':'.', ',':'.', '+':'+', '-':'−', '*':'×', '/':'÷', '%':'%',
+      'Enter':'=', '=':'=', 'Backspace':'⌫', 'Escape':'C', 'Delete':'C'
+    };
+    const label = keyMap[e.key];
+    if (!label) return;
+    const target = Array.from(document.querySelectorAll('button')).find(b => b.offsetParent !== null && b.textContent.trim() === label);
+    if (target) {
+      e.preventDefault();
+      target.click();
+    }
+  });
+
+  // 2. Кнопка копирования при появлении любого ответа
+  function attachCopyBtn(el) {
+    if (!el || el.offsetParent === null) return;
+    const text = el.textContent.trim();
+    if (!text || text === '0') return;
+    let btn = el.parentElement.querySelector('.copy-res-btn');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-res-btn';
+      el.insertAdjacentElement('afterend', btn);
+    }
+    btn.textContent = '📋 Скопировать';
+    btn.onclick = function() {
+      navigator.clipboard.writeText(text);
+      btn.textContent = '✅ Скопировано!';
+      setTimeout(() => { btn.textContent = '📋 Скопировать'; }, 1500);
+    };
+  }
+
+  document.addEventListener('click', function(e) {
+    const clicked = e.target.closest('button');
+    if (!clicked || clicked.classList.contains('copy-res-btn')) return;
+    setTimeout(() => {
+      if (clicked.textContent.trim() === '=') {
+        const display = document.querySelector('#display, [id*="disp"], [class*="disp"], [class*="screen"]');
+        if (display) attachCopyBtn(display);
+        return;
+      }
+      const resBox = Array.from(document.querySelectorAll('[id^="res"], [class*="res"]'))
+        .find(el => el.offsetParent !== null && el.textContent.trim().length > 0);
+      if (resBox) attachCopyBtn(resBox);
+    }, 50);
+  });
+})();
 </script>
 </body>
 </html>
