@@ -1136,6 +1136,7 @@
   filterCalcs();
   </script>
 <script>
+// 1. Ввод с клавиатуры для обычного калькулятора
 document.addEventListener('keydown', function(e) {
   if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
   const keyMap = {
@@ -1151,6 +1152,30 @@ document.addEventListener('keydown', function(e) {
     target.click();
   }
 });
+
+// 2. Справочная плашка для калькуляторов здоровья
+(function() {
+  const selectEl = document.querySelector('select');
+  if (!selectEl) return;
+
+  const note = document.createElement('div');
+  note.id = 'health-disclaimer';
+  note.style.cssText = 'margin-top: 14px; padding: 10px 12px; border-radius: 8px; font-size: 12.5px; line-height: 1.4; opacity: 0.85; border: 1px solid rgba(128,128,128,0.3); background: rgba(128,128,128,0.08); display: none;';
+  note.textContent = 'ℹ️ Информация имеет исключительно справочный характер и не заменяет консультацию специалиста.';
+  selectEl.parentElement.appendChild(note);
+
+  const healthWords = ['имт', 'калор', 'вес', 'вод', 'пульс', 'здоров', 'сон', 'бжу', 'метабол', 'идеальн'];
+
+  function checkHealthCalc() {
+    const selectedText = (selectEl.options[selectEl.selectedIndex]?.text || '').toLowerCase();
+    const isHealth = healthWords.some(word => selectedText.includes(word));
+    note.style.display = isHealth ? 'block' : 'none';
+  }
+
+  selectEl.addEventListener('change', checkHealthCalc);
+  document.addEventListener('click', () => setTimeout(checkHealthCalc, 30));
+  checkHealthCalc();
+})();
 </script>
 </body>
 </html>
