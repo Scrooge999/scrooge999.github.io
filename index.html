@@ -1175,6 +1175,11 @@ document.addEventListener('keydown', function(e) {
   selectEl.addEventListener('change', checkHealthCalc);
   document.addEventListener('click', () => setTimeout(checkHealthCalc, 30));
   checkHealthCalc();
+  const seo = document.createElement('section');
+seo.style.cssText = 'max-width:900px;margin:30px auto 15px;padding:20px;border-radius:16px;border:1px solid rgba(128,128,128,0.25);font-size:14px;line-height:1.6;opacity:0.85;';
+seo.innerHTML = '<h2 style="font-size:18px;margin-bottom:10px;">О сервисе «Супер-Калькулятор 20 в 1»</h2><p style="margin-bottom:10px;">Бесплатный онлайн мульти-калькулятор объединяет 20 популярных инструментов для быстрых и точных расчётов прямо в браузере без регистрации и рекламы:</p><ul style="padding-left:20px;margin:0;"><li><strong>Математика:</strong> обычный калькулятор с вводом с клавиатуры, расчёт процентов, перевод систем счисления и генератор случайных чисел.</li><li><strong>Финансы и бизнес:</strong> кредитный и ипотечный калькуляторы, доходность вкладов, расчёт НДС, скидок, конвертер валют, маржа и разделение счёта.</li><li><strong>Здоровье:</strong> расчёт индекса массы тела (ИМТ) и суточной нормы калорий.</li><li><strong>Дом, авто и даты:</strong> расход топлива, площадь и объём комнаты, расчёт ламината/плитки, конвертер величин, дни между датами и точный возраст.</li></ul>';
+document.body.appendChild(seo);
+
 })();
 </script>
 </body>
