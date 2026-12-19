@@ -818,7 +818,27 @@
   </details>
 </section>
 
-    <div class="footer-note">Все вычисления выполняются мгновенно в вашем браузере</div>
+    <div class="footer-note" style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+  <button type="button" onclick="addBookmarkHint()" style="background: rgba(128,128,128,0.12); border: 1px solid var(--card-border); color: var(--text-main); padding: 7px 14px; border-radius: 8px; font-size: 13px; cursor: pointer; transition: 0.2s;">
+    ⭐ Добавить сайт в закладки
+  </button>
+  <div id="bookmark-tip" style="display: none; font-size: 12.5px; color: var(--text-main); background: rgba(124, 58, 237, 0.15); border: 1px solid rgba(124, 58, 237, 0.4); padding: 8px 12px; border-radius: 8px; max-width: 340px;"></div>
+  <span>Все вычисления выполняются мгновенно в вашем браузере</span>
+</div>
+<script>
+function addBookmarkHint() {
+  const tip = document.getElementById('bookmark-tip');
+  const isMac = /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent);
+  const isMobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+  if (isMobile) {
+    tip.textContent = 'Нажмите на меню браузера (⋮ или Поделиться) и выберите «Добавить в закладки» или «На экран Домой».';
+  } else {
+    tip.innerHTML = 'Нажмите <b>' + (isMac ? 'Cmd + D' : 'Ctrl + D') + '</b> на клавиатуре (или звёздочку ★ в адресной строке), чтобы сохранить калькулятор!';
+  }
+  tip.style.display = 'block';
+}
+</script>
+
   </main>
 
   <!-- Рекламный слот #3: Правый боковой баннер -->
