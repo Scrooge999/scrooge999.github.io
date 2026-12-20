@@ -1292,5 +1292,80 @@ document.body.appendChild(seo);
 
 })();
 </script>
+  <script>
+(function initSmartLinks() {
+  const seoTitles = {
+    std: 'Обычный онлайн калькулятор без рекламы',
+    perc: 'Калькулятор процентов онлайн — процент от числа без рекламы',
+    base: 'Конвертер систем счисления (2/8/10/16) онлайн',
+    rand: 'Генератор случайных чисел онлайн без рекламы',
+    loan: 'Кредитный калькулятор онлайн без рекламы — расчёт платежа и переплаты',
+    mort: 'Ипотечный калькулятор онлайн без рекламы и регистрации',
+    dep: 'Калькулятор вкладов с капитализацией онлайн',
+    vat: 'Калькулятор НДС 20% и 10% онлайн — выделить или начислить налог',
+    disc: 'Калькулятор скидок онлайн — расчёт цены со скидкой',
+    curr: 'Конвертер валют онлайн без рекламы',
+    margin: 'Калькулятор маржи и наценки онлайн',
+    tip: 'Калькулятор чаевых и деления счёта онлайн',
+    bmi: 'Калькулятор индекса массы тела (ИМТ) онлайн по ВОЗ',
+    cal: 'Калькулятор нормы калорий и БЖУ онлайн (Миффлина-Сан Жеора)',
+    fuel: 'Калькулятор расхода и стоимости топлива на поездку онлайн',
+    room: 'Калькулятор площади и объёма комнаты онлайн',
+    tile: 'Калькулятор ламината и плитки онлайн с запасом 10% без рекламы',
+    unit: 'Конвертер единиц измерения онлайн',
+    days: 'Калькулятор дней между датами онлайн',
+    age: 'Калькулятор точного возраста и дней до дня рождения'
+  };
+
+  function applyCalcFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const calcId = params.get('calc') || window.location.hash.replace('#', '');
+    if (!calcId) return;
+    const found = CALCS.find(c => c.id === calcId);
+    if (!found) return;
+
+    currentCat = 'all';
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    const allBtn = document.querySelector('.cat-btn');
+    if (allBtn) allBtn.classList.add('active');
+    const searchEl = document.getElementById('searchInput');
+    if (searchEl) searchEl.value = '';
+
+    filterCalcs();
+    const select = document.getElementById('calcSelect');
+    if (select) {
+      select.value = found.id;
+      showSelectedCalc();
+    }
+
+    const cleanName = found.name.replace(/^\d+\.\s*/, '');
+    document.title = (seoTitles[found.id] || cleanName) + ' — Супер-Калькулятор 20 в 1';
+    const h1 = document.querySelector('h1');
+    if (h1) h1.textContent = cleanName;
+  }
+
+  const origShow = window.showSelectedCalc;
+  if (typeof origShow === 'function') {
+    window.showSelectedCalc = function() {
+      origShow.apply(this, arguments);
+      const select = document.getElementById('calcSelect');
+      if (select && select.value) {
+        const found = CALCS.find(c => c.id === select.value);
+        if (found) {
+          const url = new URL(window.location);
+          url.searchParams.set('calc', found.id);
+          window.history.replaceState({}, '', url);
+          const cleanName = found.name.replace(/^\d+\.\s*/, '');
+          document.title = (seoTitles[found.id] || cleanName) + ' — Супер-Калькулятор 20 в 1';
+        }
+      }
+    };
+  }
+
+  window.addEventListener('DOMContentLoaded', applyCalcFromUrl);
+  applyCalcFromUrl();
+})();
+</script>
+
 </body>
 </html>
