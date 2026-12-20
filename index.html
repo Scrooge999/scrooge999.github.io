@@ -4,7 +4,7 @@
 <meta name="yandex-verification" content="8e0dac56bb40f951" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><rect x='22' y='16' width='56' height='22' rx='5' fill='%2393c5fd'/><circle cx='31' cy='52' r='6' fill='white'/><circle cx='50' cy='52' r='6' fill='white'/><circle cx='69' cy='52' r='6' fill='%23facc15'/><circle cx='31' cy='72' r='6' fill='white'/><circle cx='50' cy='72' r='6' fill='white'/><circle cx='69' cy='72' r='6' fill='%23facc15'/></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><rect x='22' y='16' width='56' height='22' rx='5' fill='%2393c5fd'/><circle cx='31' cy='52' r='6' fill='white'/><circle cx='50' cy='52' r='6' fill='white'/><circle cx='69' cy='52' r='6' fill='%23facc15'/><circle cx='31' cy='72' r='6' fill='white'/><circle cx='50' cy='72' r='6' fill='white'/><circle cx='69' cy='72' r='6' fill='%23facc15'/></svg>">
 <title>Онлайн калькулятор 20 в 1: кредит, ипотека, НДС, проценты, расход топлива, ламинат, ИМТ и калории — бесплатно</title>
 <meta name="description" content="Бесплатный онлайн калькулятор и регистрации. 20 точных расчетов в одном окне: кредит, ипотека, вклад, НДС, скидки, расход бензина, ламинат, калории и даты.">
 <meta name="keywords" content="калькулятор онлайн, кредитный калькулятор, ипотечный калькулятор, расчет ламината, расход топлива, выделить НДС, калькулятор ИМТ, калькулятор калорий, проценты">
@@ -24,7 +24,7 @@
   }
 }
 </script>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'></text></svg>">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -463,7 +463,6 @@
     background: var(--accent);
     color: #fff;
     border: none;
-    grid-column: span 2;
   }
 
   .footer-note {
@@ -524,27 +523,29 @@
       <p class="calc-desc">Классический калькулятор для быстрых арифметических вычислений.</p>
       <input type="text" id="stdDisp" class="std-display" readonly value="0">
       <div class="std-grid">
-        <button class="std-btn op" onclick="stdClear()">C</button>
-        <button class="std-btn op" onclick="stdBack()">⌫</button>
+        <button class="std-btn op" onclick="stdAdd('(')">(</button>
+        <button class="std-btn op" onclick="stdAdd(')')">)</button>
         <button class="std-btn op" onclick="stdAdd('%')">%</button>
-        <button class="std-btn op" onclick="stdAdd('/')">÷</button>
+        <button class="std-btn op" onclick="stdClear()">C</button>
         <button class="std-btn" onclick="stdAdd('7')">7</button>
         <button class="std-btn" onclick="stdAdd('8')">8</button>
         <button class="std-btn" onclick="stdAdd('9')">9</button>
-        <button class="std-btn op" onclick="stdAdd('*')">×</button>
+        <button class="std-btn op" onclick="stdAdd('/')">÷</button>
         <button class="std-btn" onclick="stdAdd('4')">4</button>
         <button class="std-btn" onclick="stdAdd('5')">5</button>
         <button class="std-btn" onclick="stdAdd('6')">6</button>
-        <button class="std-btn op" onclick="stdAdd('-')">−</button>
+        <button class="std-btn op" onclick="stdAdd('*')">×</button>
         <button class="std-btn" onclick="stdAdd('1')">1</button>
         <button class="std-btn" onclick="stdAdd('2')">2</button>
         <button class="std-btn" onclick="stdAdd('3')">3</button>
-        <button class="std-btn op" onclick="stdAdd('+')">+</button>
+        <button class="std-btn op" onclick="stdAdd('-')">−</button>
         <button class="std-btn" onclick="stdAdd('0')">0</button>
         <button class="std-btn" onclick="stdAdd('.')">.</button>
         <button class="std-btn eq" onclick="stdEval()">=</button>
+        <button class="std-btn op" onclick="stdAdd('+')">+</button>
       </div>
     </div>
+
 
     <!-- 2. Процент от числа -->
     <div id="panel-perc" class="calc-panel">
