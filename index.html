@@ -459,11 +459,13 @@
   .std-btn.op {
     color: #ec4899;
   }
-  .std-btn.eq {
+   .std-btn.eq {
     background: var(--accent);
     color: #fff;
     border: none;
+    grid-column: span 4;
   }
+
 
   .footer-note {
     margin-top: 20px;
@@ -522,10 +524,10 @@
     <div id="panel-std" class="calc-panel">
       <p class="calc-desc">Классический калькулятор для быстрых арифметических вычислений.</p>
       <input type="text" id="stdDisp" class="std-display" readonly value="0">
-      <div class="std-grid">
+            <div class="std-grid">
         <button class="std-btn op" onclick="stdAdd('(')">(</button>
         <button class="std-btn op" onclick="stdAdd(')')">)</button>
-        <button class="std-btn op" onclick="stdAdd('%')">%</button>
+        <button class="std-btn op" onclick="stdBack()">⌫</button>
         <button class="std-btn op" onclick="stdClear()">C</button>
         <button class="std-btn" onclick="stdAdd('7')">7</button>
         <button class="std-btn" onclick="stdAdd('8')">8</button>
@@ -541,8 +543,9 @@
         <button class="std-btn op" onclick="stdAdd('-')">−</button>
         <button class="std-btn" onclick="stdAdd('0')">0</button>
         <button class="std-btn" onclick="stdAdd('.')">.</button>
-        <button class="std-btn eq" onclick="stdEval()">=</button>
+        <button class="std-btn op" onclick="stdAdd('%')">%</button>
         <button class="std-btn op" onclick="stdAdd('+')">+</button>
+        <button class="std-btn eq" onclick="stdEval()">=</button>
       </div>
     </div>
 
