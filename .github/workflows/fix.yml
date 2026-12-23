@@ -1,0 +1,17 @@
+name: Fix canonical
+on: workflow_dispatch
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          U="scrooge999"
+          sed -i "s|https://github\.io\([a-z0-9-]*\.html\)|https://${U}.github.io/\1|g" *.html
+          git config user.name "bot"
+          git config user.email "bot@github.com"
+          git add *.html
+          git commit -m "fix links" || exit 0
+          git push
