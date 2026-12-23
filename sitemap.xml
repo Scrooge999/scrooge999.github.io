@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://sitemaps.org">
   <url><loc>https://scrooge999.github.io/</loc><priority>1.0</priority></url>
-  <url><loc>https://scrooge999.github.io/?calc=std</loc><priority>0.8</priority></url>
-  <url><loc>https://scrooge999.github.io/?calc=perc</loc><priority>0.8</priority></url>
-  <url><loc>https://scrooge999.github.io/?calc=base</loc><priority>0.8</priority></url>
-  <url><loc>https://scrooge999.github.io/?calc=rand</loc><priority>0.8</priority></url>
-  <url><loc>https://scrooge999.github.io/?calc=loan</loc><priority>0.9</priority></url>
-  <url><loc>https://scrooge999.github.io/?calc=mort</loc><priority>0.9</priority></url>
-  <url><loc>https://scrooge999.github.io/?calc=dep</loc><priority>0.8</priority></url>
-  <url><loc>https://scrooge999.github.io/?calc=vat</loc><priority>0.9</priority></url>
-  <url><loc>https://scrooge999.github.io/?calc=disc</loc><priority>0.8</priority></url>
-  <url><loc>https://scrooge999.github.io/?calc=curr</loc><priority>0.8</priority></url>
-  <url><loc>https://scrooge999.github.io/?calc=margin</loc><priority>0.8</priority></url>
-  <url><loc>https://scrooge999.github.io/?calc=tip</loc><priority>0.8</priority></url>
-  <url><loc>https://scrooge999.github.io/?calc=bmi</loc><priority>0.9</priority></url>
-  <url><loc>https://scrooge999.github.io/?calc=cal</loc><priority>0.9</priority></url>
-  <url><loc>https://scrooge999.github.io/?calc=fuel</loc><priority>0.9</priority></url>
-  <url><loc>https://scrooge999.github.io/?calc=room</loc><priority>0.8</priority></url>
-  <url><loc>https://scrooge999.github.io/?calc=tile</loc><priority>0.9</priority></url>
-  <url><loc>https://scrooge999.github.io/?calc=unit</loc><priority>0.8</priority></url>
-  <url><loc>https://scrooge999.github.io/?calc=days</loc><priority>0.8</priority></url>
-  <url><loc>https://scrooge999.github.io/?calc=age</loc><priority>0.8</priority></url>
+  <url><loc>https://scrooge999.github.io/calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://scrooge999.github.io/procent.html</loc><priority>0.8</priority></url>
+  <url><loc>https://scrooge999.github.io/sistemy-schisleniya.html</loc><priority>0.8</priority></url>
+  <url><loc>https://scrooge999.github.io/random.html</loc><priority>0.8</priority></url>
+  <url><loc>https://scrooge999.github.io/kredit.html</loc><priority>0.9</priority></url>
+  <url><loc>https://scrooge999.github.io/ipoteka.html</loc><priority>0.9</priority></url>
+  <url><loc>https://scrooge999.github.io/vklad.html</loc><priority>0.8</priority></url>
+  <url><loc>https://scrooge999.github.io/nds.html</loc><priority>0.9</priority></url>
+  <url><loc>https://scrooge999.github.io/skidka.html</loc><priority>0.8</priority></url>
+  <url><loc>https://scrooge999.github.io/valyuta.html</loc><priority>0.8</priority></url>
+  <url><loc>https://scrooge999.github.io/marzha.html</loc><priority>0.8</priority></url>
+  <url><loc>https://scrooge999.github.io/chaevye.html</loc><priority>0.8</priority></url>
+  <url><loc>https://scrooge999.github.io/imt.html</loc><priority>0.9</priority></url>
+  <url><loc>https://scrooge999.github.io/kalorii.html</loc><priority>0.9</priority></url>
+  <url><loc>https://scrooge999.github.io/rashod-topliva.html</loc><priority>0.9</priority></url>
+  <url><loc>https://scrooge999.github.io/ploshchad-komnaty.html</loc><priority>0.8</priority></url>
+  <url><loc>https://scrooge999.github.io/laminat.html</loc><priority>0.9</priority></url>
+  <url><loc>https://scrooge999.github.io/konverter-edinic.html</loc><priority>0.8</priority></url>
+  <url><loc>https://scrooge999.github.io/raznica-dat.html</loc><priority>0.8</priority></url>
+  <url><loc>https://scrooge999.github.io/vozrast.html</loc><priority>0.8</priority></url>
 </urlset>
